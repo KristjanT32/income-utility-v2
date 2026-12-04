@@ -71,11 +71,11 @@ public abstract class SubUtility {
     @SuppressWarnings("ConstantConditions")
     public SubUtility start(String processId) throws IOException {
         if (IncomeUtilityApplication.class.getResource(layoutPath) == null) {
-            throw new InvalidPathException(layoutPath, "The specified layout path for this utility is invalid");
+            throw new InvalidPathException(layoutPath, "The specified layout path for this utility is invalid!\nMake sure the layout path is relative to the resource folder of the application.");
         }
 
         if (IncomeUtilityApplication.class.getResource("icons/" + iconFilePath) == null) {
-            throw new InvalidPathException(iconFilePath, "The specified icon file path for this utility is invalid!");
+            throw new InvalidPathException(iconFilePath, "The specified icon file path for this utility is invalid!\nMake sure the icon file path is relative to the icons/ path in the resource folder.");
         }
 
 
@@ -93,13 +93,13 @@ public abstract class SubUtility {
             window.getIcons().add(new Image(IncomeUtilityApplication.class.getResource("icons/" + iconFilePath).toExternalForm()));
             window.setOnCloseRequest((_) -> stop());
         } catch (Exception e) {
-            log("Failed to start utility of type '" + type + "'");
+            log.error("Failed to start utility of type '" + type + "' (process: " + processId + ")");
             log.logStackTrace(e);
         }
 
         // If the utility has a command prompt
         if (loader.getNamespace().get("commandPrompt") != null) {
-            log("Command prompt found, setting up...");
+            log.debug("Command prompt found, setting up...");
             commandPrompt = (HBox) loader.getNamespace().get("commandPrompt");
             commandPromptField = (TextField) loader.getNamespace().get("commandPromptField");
             Label commandPromptLabel = (Label) loader.getNamespace().get("commandPromptLabel");

@@ -82,7 +82,7 @@ public class DataManager {
 
     public static void log(String msg) {
         if (msg.toLowerCase().contains("failed") || msg.toLowerCase().contains("error") || msg.toLowerCase().contains("fail") || msg.toLowerCase().contains("couldn't") || msg.toLowerCase().contains("could not")) {
-            logger.info(msg, Level.SEVERE);
+            logger.error(msg);
         } else {
             logger.info(msg, Level.INFO);
         }
@@ -274,6 +274,7 @@ public class DataManager {
 
             writer.write(gson.toJson(data));
             writer.close();
+            configurationData = data;
         } catch (IOException e) {
             log("Data saving failed: " + e.getMessage());
         }

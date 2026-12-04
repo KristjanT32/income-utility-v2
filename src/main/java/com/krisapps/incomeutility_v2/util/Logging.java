@@ -21,7 +21,7 @@ public class Logging {
     private boolean DEBUG = false;
     private boolean initialized = false;
 
-    // Stores log messages that were queued to be logged after logger initialization.
+    // Stores log messages queued to be logged after logger initialization.
     private final List<String> preInitQueue = new ArrayList<>();
 
     // Holds currently open log sections not yet written to the log file.
@@ -79,6 +79,11 @@ public class Logging {
             }
             preInitQueue.clear();
         }
+    }
+
+    public void reload() {
+        logFilePath = DataManager.getInstance().getConfigurationData().getLogFileLocation();
+        DEBUG = DataManager.getInstance().getConfigurationData().isDebugEnabled();
     }
 
     /**

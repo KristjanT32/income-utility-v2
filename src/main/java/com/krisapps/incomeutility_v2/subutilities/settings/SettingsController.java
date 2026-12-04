@@ -91,7 +91,7 @@ public class SettingsController extends SubUtilityController {
 
     @Override
     public void onShutdown() {
-        dataman.saveCurrentConfigurationData();
+        commitChanges();
     }
 
     @Override
@@ -181,6 +181,10 @@ public class SettingsController extends SubUtilityController {
                 refreshMoneyFlowSettings();
                 refreshPricerSettings();
             }
+            case "commit", "save", "apply" -> {
+                commitChanges();
+                PopupManager.showPopup("Changes committed", "All pending changes have been saved!", Alert.AlertType.INFORMATION);
+            }
             case "discard" -> {
                 currentData = null;
                 currentData = dataman.getConfigurationData();
@@ -190,13 +194,18 @@ public class SettingsController extends SubUtilityController {
             case "help" -> {
                 StringBuilder commands = new StringBuilder();
                 commands.append("The following utility commands are available from this utility:\n");
-                for (String cmd : List.of("initdb", "drop", "drop-all", "reset", "clear-log", "refresh", "discard", "exit", "help")) {
+                for (String cmd : List.of("initdb", "drop", "drop-all", "reset", "clear-log", "refresh", "commit/save/apply", "discard", "exit", "help")) {
                     commands.append("       - " + cmd + "\n");
                 }
 
                 PopupManager.showPopup("Available commands", commands.toString(), Alert.AlertType.INFORMATION);
             }
         }
+    }
+
+    private void commitChanges() {
+        dataman.saveConfigurationData(currentData);
+        Logging.getInstance().reload();
     }
 
     private void initUI() {
