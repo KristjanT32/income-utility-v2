@@ -86,9 +86,7 @@ public class ItemizeTransactionDialog extends IncomeUtilityDialog<ArrayList<Item
             dialog.setItems(data.getProducts());
             Optional<Product> selection = dialog.showAndWait();
 
-            selection.ifPresent(product -> {
-                items.add(ItemizableItem.ofPricerProduct(product, transaction.getDatabaseId()));
-            });
+            selection.ifPresent(product -> items.add(ItemizableItem.ofPricerProduct(product, transaction.getDatabaseId())));
             itemList.getItems().setAll(items);
             refreshUI();
         });
