@@ -4,6 +4,7 @@ import com.krisapps.incomeutility_v2.exceptions.NotInitializedException;
 import com.krisapps.incomeutility_v2.subutilities.SubUtility;
 import com.krisapps.incomeutility_v2.subutilities.SubUtilityType;
 import com.krisapps.incomeutility_v2.subutilities.breakdown.BreakdownUtility;
+import com.krisapps.incomeutility_v2.subutilities.budgeteer.BudgeteerUtility;
 import com.krisapps.incomeutility_v2.subutilities.money_flow.MoneyFlowUtility;
 import com.krisapps.incomeutility_v2.subutilities.pricer.PricerUtility;
 import com.krisapps.incomeutility_v2.subutilities.settings.SettingsUtility;
@@ -77,6 +78,9 @@ public class UtilityManager {
             }
             case SETTINGS -> {
                 utility = new SettingsUtility();
+            }
+            case BUDGETEER -> {
+                utility = new BudgeteerUtility();
             }
 
             default -> throw new IllegalArgumentException("Invalid subutility '" + subutility + "'");

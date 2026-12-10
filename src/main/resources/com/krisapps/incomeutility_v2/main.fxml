@@ -274,19 +274,45 @@
                                            </Label>
                                        </children>
                                    </VBox>
+                                     <VBox fx:id="budgeteerCell" alignment="CENTER" maxHeight="150.0"
+                                           maxWidth="1.7976931348623157E308" minHeight="150.0" minWidth="150.0"
+                                           prefHeight="150.0" prefWidth="150.0" styleClass="utility-cell"
+                                           HBox.hgrow="ALWAYS">
+                                         <children>
+                                             <ImageView fitHeight="75.0" fitWidth="75.0" pickOnBounds="true"
+                                                        preserveRatio="true">
+                                                 <image>
+                                                     <Image url="@icons/budgeteer_96.png"/>
+                                                 </image>
+                                             </ImageView>
+                                             <Label alignment="CENTER" maxWidth="1.7976931348623157E308"
+                                                    minHeight="-Infinity" minWidth="-Infinity" text="Budgeteer">
+                                                 <padding>
+                                                     <Insets top="5.0"/>
+                                                 </padding>
+                                                 <font>
+                                                     <Font name="System Bold" size="16.0"/>
+                                                 </font>
+                                                 <styleClass>
+                                                     <String fx:value="large-label"/>
+                                                     <String fx:value="bold"/>
+                                                 </styleClass>
+                                             </Label>
+                                         </children>
+                                     </VBox>
                                      <VBox fx:id="settingsCell" alignment="CENTER" maxHeight="150.0"
                                            maxWidth="1.7976931348623157E308" minHeight="150.0" minWidth="150.0"
                                            prefHeight="150.0" prefWidth="150.0" styleClass="utility-cell"
                                            HBox.hgrow="ALWAYS">
-                                       <children>
-                                           <ImageView fitHeight="75.0" fitWidth="75.0" pickOnBounds="true"
-                                                      preserveRatio="true">
+                                         <children>
+                                             <ImageView fitHeight="75.0" fitWidth="75.0" pickOnBounds="true"
+                                                        preserveRatio="true">
                                                <image>
                                                    <Image url="@icons/settings_96.png"/>
                                                </image>
                                            </ImageView>
-                                           <Label alignment="CENTER" maxWidth="1.7976931348623157E308"
-                                                  minHeight="-Infinity" minWidth="-Infinity" text="Settings">
+                                             <Label alignment="CENTER" maxWidth="1.7976931348623157E308"
+                                                    minHeight="-Infinity" minWidth="-Infinity" text="Settings">
                                                <padding>
                                                    <Insets top="5.0"/>
                                                </padding>

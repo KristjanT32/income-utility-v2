@@ -5,6 +5,7 @@ public enum SubUtilityType {
     PRICER("Pricer"),
     MONEY_IN_MONEY_OUT("Money In, Money Out"),
     SETTINGS("Settings & Customization"),
+    BUDGETEER("Budgeteer"),
     ALL("All utilities");
     private final String displayName;
 

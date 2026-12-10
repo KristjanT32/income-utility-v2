@@ -58,6 +58,9 @@ public class IncomeUtilityController {
     private VBox subscriptionsCell;
 
     @FXML
+    private VBox budgeteerCell;
+
+    @FXML
     private VBox settingsCell;
 
     @FXML
@@ -118,6 +121,14 @@ public class IncomeUtilityController {
                 utilities.openUtility(SubUtilityType.SETTINGS);
             } else {
                 utilities.focusAll(SubUtilityType.SETTINGS);
+            }
+        });
+
+        budgeteerCell.setOnMouseClicked((e) -> {
+            if (!e.isShiftDown()) {
+                utilities.openUtility(SubUtilityType.BUDGETEER);
+            } else {
+                utilities.focusAll(SubUtilityType.BUDGETEER);
             }
         });
     }
