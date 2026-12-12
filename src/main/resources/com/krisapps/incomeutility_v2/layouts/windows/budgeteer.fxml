@@ -1,71 +1,276 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import java.lang.String?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
-<?import java.net.URL?>
-<StackPane alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"
-           xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+
+<StackPane alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1">
     <children>
-        <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"
-              minHeight="-Infinity" minWidth="-Infinity" prefHeight="681.0" prefWidth="1096.0" spacing="10.0">
+        <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="681.0" prefWidth="1096.0" spacing="10.0">
             <children>
-                <VBox alignment="TOP_CENTER" maxWidth="1280.0" minHeight="-Infinity" minWidth="-Infinity"
-                      VBox.vgrow="ALWAYS">
+                <VBox alignment="TOP_CENTER" maxWidth="1280.0" minHeight="-Infinity" minWidth="-Infinity" VBox.vgrow="ALWAYS">
                     <children>
                         <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="20.0">
                             <children>
-                                <Label maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"
-                                       styleClass="title" text="Budgeteer">
+                                <Label maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" styleClass="title" text="Budgeteer">
                                     <font>
-                                        <Font name="System Bold" size="22.0"/>
+                                        <Font name="System Bold" size="22.0" />
                                     </font>
                                 </Label>
-                                <Button fx:id="backButton" maxHeight="1.7976931348623157E308" mnemonicParsing="false"
-                                        text="Back">
+                                <Button fx:id="backButton" maxHeight="1.7976931348623157E308" mnemonicParsing="false" text="Back">
                                     <graphic>
-                                        <FontIcon iconLiteral="fltfal-arrow-hook-up-left-20" iconSize="12"/>
+                                        <FontIcon iconLiteral="fltfal-arrow-hook-up-left-20" iconSize="12" />
                                     </graphic>
                                 </Button>
-                                <Separator maxHeight="1.7976931348623157E308" visible="false" HBox.hgrow="SOMETIMES"/>
+                                <Separator maxHeight="1.7976931348623157E308" visible="false" HBox.hgrow="SOMETIMES" />
+                        <HBox maxHeight="1.7976931348623157E308" spacing="10.0">
+                           <children>
+                              <HBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="10.0">
+                                 <children>
+                                    <DatePicker fx:id="periodStartPicker" accessibleText="Start of period" maxHeight="1.7976931348623157E308" maxWidth="125.0">
+                                       <tooltip>
+                                          <Tooltip text="Start date of period" />
+                                       </tooltip>
+                                    </DatePicker>
+                                    <Label alignment="CENTER" maxHeight="1.7976931348623157E308" text="-">
+                                       <styleClass>
+                                          <String fx:value="xl-label" />
+                                          <String fx:value="bold" />
+                                       </styleClass>
+                                    </Label>
+                                    <DatePicker fx:id="periodEndPicker" accessibleText="End of period" maxHeight="1.7976931348623157E308" maxWidth="125.0">
+                                       <tooltip>
+                                          <Tooltip text="End date of period" />
+                                       </tooltip>
+                                    </DatePicker>
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="10.0">
+                                 <children>
+                                    <Button fx:id="prevMonthButton" accessibleText="Previous month" maxHeight="1.7976931348623157E308" mnemonicParsing="false">
+                                       <graphic>
+                                          <FontIcon iconLiteral="fltral-arrow-left-24" iconSize="16" />
+                                       </graphic>
+                                       <tooltip>
+                                          <Tooltip text="Previous month" />
+                                       </tooltip>
+                                    </Button>
+                                    <Button fx:id="resetPeriod" accessibleText="Reset to current month" maxHeight="1.7976931348623157E308" mnemonicParsing="false">
+                                       <graphic>
+                                          <FontIcon iconLiteral="fltral-calendar-date-24" iconSize="16" />
+                                       </graphic>
+                                       <tooltip>
+                                          <Tooltip text="Reset to current month" />
+                                       </tooltip>
+                                    </Button>
+                                    <Button fx:id="nextMonthButton" accessibleText="Next month" maxHeight="1.7976931348623157E308" mnemonicParsing="false">
+                                       <graphic>
+                                          <FontIcon iconLiteral="fltral-arrow-right-24" iconSize="16" />
+                                       </graphic>
+                                       <tooltip>
+                                          <Tooltip text="Next month" />
+                                       </tooltip>
+                                    </Button>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </HBox>
                             </children>
                         </HBox>
                         <VBox prefHeight="200.0" prefWidth="100.0" spacing="20.0" VBox.vgrow="ALWAYS">
                             <VBox.margin>
-                                <Insets top="10.0"/>
+                                <Insets top="10.0" />
                             </VBox.margin>
+                     <children>
+                        <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                          <tabs>
+                            <Tab text="Overview">
+                              <content>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                                       <children>
+                                          <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                                       </children>
+                                       <padding>
+                                          <Insets top="5.0" />
+                                       </padding>
+                                    </AnchorPane>
+                              </content>
+                            </Tab>
+                            <Tab text="Expenses">
+                              <content>
+                                <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
+                                       <children>
+                                          <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.6666666666666" prefWidth="1056.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                             <children>
+                                                <HBox maxWidth="1.7976931348623157E308" spacing="20.0" VBox.vgrow="SOMETIMES">
+                                                   <children>
+                                                      <VBox HBox.hgrow="ALWAYS">
+                                                         <children>
+                                                            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Planned">
+                                                               <styleClass>
+                                                                  <String fx:value="large-label" />
+                                                                  <String fx:value="bold" />
+                                                               </styleClass>
+                                                            </Label>
+                                                            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="xl-label" text="0.00" />
+                                                         </children>
+                                                         <styleClass>
+                                                            <String fx:value="rounded-container" />
+                                                            <String fx:value="xl" />
+                                                         </styleClass>
+                                                      </VBox>
+                                                      <VBox HBox.hgrow="ALWAYS">
+                                                         <styleClass>
+                                                            <String fx:value="rounded-container" />
+                                                            <String fx:value="xl" />
+                                                         </styleClass>
+                                                         <children>
+                                                            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Running total">
+                                                               <styleClass>
+                                                                  <String fx:value="large-label" />
+                                                                  <String fx:value="bold" />
+                                                               </styleClass>
+                                                            </Label>
+                                                            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="xl-label" text="0.00" />
+                                                         </children>
+                                                      </VBox>
+                                                      <VBox HBox.hgrow="ALWAYS">
+                                                         <styleClass>
+                                                            <String fx:value="rounded-container" />
+                                                            <String fx:value="xl" />
+                                                         </styleClass>
+                                                         <children>
+                                                            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Excess">
+                                                               <styleClass>
+                                                                  <String fx:value="large-label" />
+                                                                  <String fx:value="bold" />
+                                                               </styleClass>
+                                                            </Label>
+                                                            <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="xl-label" text="0.00" />
+                                                         </children>
+                                                      </VBox>
+                                                   </children>
+                                                   <VBox.margin>
+                                                      <Insets bottom="20.0" />
+                                                   </VBox.margin>
+                                                </HBox>
+                                                <VBox prefHeight="200.0" prefWidth="100.0" VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox alignment="CENTER_LEFT">
+                                                         <children>
+                                                            <Label maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" styleClass="header" text="Planned expenses" HBox.hgrow="ALWAYS" />
+                                                            <Button maxHeight="1.7976931348623157E308" mnemonicParsing="false" text="New planned expense">
+                                                               <graphic>
+                                                                  <FontIcon iconLiteral="fltfal-add-circle-24" iconSize="16" />
+                                                               </graphic>
+                                                            </Button>
+                                                         </children>
+                                                         <VBox.margin>
+                                                            <Insets bottom="5.0" />
+                                                         </VBox.margin>
+                                                      </HBox>
+                                                      <ListView prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                       <padding>
+                                          <Insets top="5.0" />
+                                       </padding>
+                                    </AnchorPane>
+                              </content>
+                            </Tab>
+                              <Tab text="Budgeting">
+                                 <content>
+                                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                                       <children>
+                                          <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                             <children>
+                                                <HBox alignment="CENTER_LEFT" minHeight="50.0" spacing="5.0">
+                                                   <children>
+                                                      <FontIcon iconLiteral="fltfal-checkmark-circle-24" iconSize="16" />
+                                                      <Label styleClass="large-label" text="All good!" />
+                                                   </children>
+                                                   <VBox.margin>
+                                                      <Insets bottom="20.0" />
+                                                   </VBox.margin>
+                                                   <styleClass>
+                                                      <String fx:value="rounded-container-secondary" />
+                                                      <String fx:value="xl" />
+                                                   </styleClass>
+                                                </HBox>
+                                                <VBox VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox alignment="CENTER_LEFT">
+                                                         <children>
+                                                            <Label maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" styleClass="header" text="Active budgets" HBox.hgrow="ALWAYS" />
+                                                            <Button maxHeight="1.7976931348623157E308" mnemonicParsing="false" text="Set a new budget">
+                                                               <graphic>
+                                                                  <FontIcon iconLiteral="fltfal-add-circle-24" iconSize="16" />
+                                                               </graphic>
+                                                            </Button>
+                                                         </children>
+                                                      </HBox>
+                                                      <TilePane hgap="25.0" prefHeight="200.0" prefWidth="200.0" vgap="40.0" VBox.vgrow="ALWAYS" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                       <padding>
+                                          <Insets top="5.0" />
+                                       </padding>
+                                    </AnchorPane>
+                                 </content>
+                              </Tab>
+                          </tabs>
+                        </TabPane>
+                     </children>
                         </VBox>
                     </children>
                 </VBox>
             </children>
             <padding>
-                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
             </padding>
         </VBox>
-        <HBox fx:id="commandPrompt" alignment="CENTER_LEFT" fillHeight="false" maxHeight="30.0" maxWidth="1280.0"
-              styleClass="command-prompt" stylesheets="@../../stylesheets/utilities.css" visible="false">
+        <HBox fx:id="commandPrompt" alignment="CENTER_LEFT" fillHeight="false" maxHeight="30.0" maxWidth="1280.0" styleClass="command-prompt" stylesheets="@../../stylesheets/utilities.css" visible="false">
             <padding>
-                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
             </padding>
             <StackPane.margin>
-                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
             </StackPane.margin>
             <children>
                 <Label fx:id="commandPromptLabel" styleClass="prompt-label" text="budgeteer">
                     <HBox.margin>
-                        <Insets right="5.0"/>
+                        <Insets right="5.0" />
                     </HBox.margin>
                 </Label>
-                <TextField fx:id="commandPromptField" maxWidth="1.7976931348623157E308" styleClass="prompt"
-                           HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="commandPromptField" maxWidth="1.7976931348623157E308" styleClass="prompt" HBox.hgrow="ALWAYS" />
             </children>
         </HBox>
     </children>
     <stylesheets>
-        <URL value="@../../stylesheets/core-ui.css"/>
-        <URL value="@../../stylesheets/main.css"/>
-        <URL value="@../../stylesheets/utilities.css"/>
+        <URL value="@../../stylesheets/core-ui.css" />
+        <URL value="@../../stylesheets/main.css" />
+        <URL value="@../../stylesheets/utilities.css" />
     </stylesheets>
 </StackPane>
