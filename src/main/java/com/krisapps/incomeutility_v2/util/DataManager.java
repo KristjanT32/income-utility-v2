@@ -497,7 +497,7 @@ public class DataManager {
     public static ItemizableItem mapResultSetToTransactionItem(ResultSet response, boolean usePricerProductData) throws SQLException {
         try {
             return new ItemizableItem(
-                    response.getInt("id"),
+                    response.getInt("relation_id"),
                     response.getInt("transaction_id") == 0 ? -1 : response.getInt("transaction_id"),
                     response.getInt("product_id") == 0 ? -1 : response.getInt("product_id"),
                     usePricerProductData ? response.getString("name") : response.getString("custom_product_name"),
@@ -1154,11 +1154,11 @@ public class DataManager {
             currentConnection = getDatabaseConnection();
         }
 
-        try (PreparedStatement stmt = currentConnection.prepareStatement("SELECT * FROM transaction_items JOIN products pr ON product_id = pr.id;")) {
+        try (PreparedStatement stmt = currentConnection.prepareStatement("SELECT tr.id AS relation_id, tr.product_id, tr.transaction_id, tr.custom_product_name, tr.custom_product_price, pr.id, pr.name, pr.price FROM transaction_items tr LEFT JOIN products pr ON tr.product_id = pr.id;")) {
             try (ResultSet response = stmt.executeQuery()) {
                 List<ItemizableItem> out = new ArrayList<>();
                 while (response.next()) {
-                    out.add(mapResultSetToTransactionItem(response, true));
+                    out.add(mapResultSetToTransactionItem(response, response.getObject("product_id") != null));
                 }
 
                 return out;
@@ -1174,13 +1174,13 @@ public class DataManager {
             currentConnection = getDatabaseConnection();
         }
 
-        try (PreparedStatement stmt = currentConnection.prepareStatement("SELECT * FROM transaction_items JOIN products pr ON product_id = pr.id WHERE transaction_id = ?;")) {
+        try (PreparedStatement stmt = currentConnection.prepareStatement("SELECT tr.id AS relation_id, tr.product_id, tr.transaction_id, tr.custom_product_name, tr.custom_product_price, pr.id, pr.name, pr.price FROM transaction_items tr LEFT JOIN products pr ON tr.product_id = pr.id WHERE tr.transaction_id = ?;")) {
             stmt.setInt(1, transactionId);
 
             try (ResultSet response = stmt.executeQuery()) {
                 List<ItemizableItem> out = new ArrayList<>();
                 while (response.next()) {
-                    out.add(mapResultSetToTransactionItem(response, true));
+                    out.add(mapResultSetToTransactionItem(response, response.getObject("product_id") != null));
                 }
 
                 return out;
@@ -1196,7 +1196,7 @@ public class DataManager {
             currentConnection = getDatabaseConnection();
         }
 
-        try (PreparedStatement stmt = currentConnection.prepareStatement("SELECT * FROM transaction_items JOIN products pr ON product_id = pr.id WHERE transaction_items.id = ?;")) {
+        try (PreparedStatement stmt = currentConnection.prepareStatement("SELECT tr.id, tr.product_id, tr.transaction_id, pr.id, pr.name, pr.price FROM transaction_items tr JOIN products pr ON product_id = pr.id WHERE tr.id = ?")) {
             stmt.setInt(1, itemId);
 
             try (ResultSet response = stmt.executeQuery()) {
@@ -1990,6 +1990,7 @@ public class DataManager {
     public void updateTransactionItems(int transactionId, List<ItemizableItem> newItems) {
         List<ItemizableItem> oldItems = getTransactionItems(transactionId);
         for (ItemizableItem old : oldItems) {
+            log("Beginning to apply itemization changes");
 
             // Check if an item was deleted
             Optional<ItemizableItem> match = newItems.stream().filter(item -> item.relationId() == old.relationId()).findFirst();
@@ -1997,6 +1998,7 @@ public class DataManager {
                     // Update old item with new data, in case there are any changes
                     itemizableItem -> updateTransactionItem(old.relationId(), itemizableItem),
                     () -> {
+                        log("Removing outdated itemization relation: " + old.relationId());
                         deleteTransactionItem(old.relationId());
                     }
             );
@@ -2004,6 +2006,7 @@ public class DataManager {
 
         for (ItemizableItem newItem : newItems) {
             if (oldItems.stream().noneMatch(i -> i.relationId() == newItem.relationId())) {
+                log("Adding itemization relation: " + newItem.transactionId());
                 addTransactionItem(transactionId, newItem);
             }
         }
