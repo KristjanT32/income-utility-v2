@@ -56,9 +56,7 @@ public class ItemizeTransactionDialog extends IncomeUtilityDialog<ArrayList<Item
     }
 
     private void refreshUI() {
-        double itemizedTotal = items.stream().mapToDouble(ItemizableItem::price).peek(p -> {
-            System.out.println(p);
-        }).sum();
+        double itemizedTotal = items.stream().mapToDouble(ItemizableItem::price).sum();
         itemizedTotalLabel.setText(Formatting.formatMoney(itemizedTotal));
         unitemizedTotalLabel.setText(Formatting.formatMoney(transaction.getAbsoluteAmount() - itemizedTotal));
         itemList.getItems().setAll(items);

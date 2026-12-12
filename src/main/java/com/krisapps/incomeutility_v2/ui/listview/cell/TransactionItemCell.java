@@ -51,11 +51,13 @@ public class TransactionItemCell extends ListCell<ItemizableItem> {
     private boolean isBeingEdited = false;
     private final BiConsumer<ItemizableItem, ItemizableItem> onItemUpdateRequest;
     private final Consumer<ItemizableItem> onItemDeleteRequest;
+    private final boolean isReadOnly;
 
-    public TransactionItemCell(CurrencyConfig currencyConfig, BiConsumer<ItemizableItem, ItemizableItem> onItemUpdateRequest, Consumer<ItemizableItem> onItemDeleteRequest) {
+    public TransactionItemCell(CurrencyConfig currencyConfig, BiConsumer<ItemizableItem, ItemizableItem> onItemUpdateRequest, Consumer<ItemizableItem> onItemDeleteRequest, boolean isReadOnly) {
         this.currencyConfig = currencyConfig;
         this.onItemUpdateRequest = onItemUpdateRequest;
         this.onItemDeleteRequest = onItemDeleteRequest;
+        this.isReadOnly = isReadOnly;
 
         loadFXML();
     }
@@ -108,6 +110,12 @@ public class TransactionItemCell extends ListCell<ItemizableItem> {
             onItemDeleteRequest.accept(item);
         });
 
+        editButton.managedProperty().bind(editButton.visibleProperty());
+        deleteButton.managedProperty().bind(deleteButton.visibleProperty());
+
+        editButton.setVisible(!isReadOnly);
+        deleteButton.setVisible(!isReadOnly);
+
         itemInfoPanel.setVisible(!isBeingEdited);
         itemSetupPanel.setVisible(isBeingEdited);
 
@@ -125,7 +133,6 @@ public class TransactionItemCell extends ListCell<ItemizableItem> {
 
             if (item.isPricerProduct()) {
                 editButton.setVisible(false);
-                editButton.setManaged(false);
             }
 
             if (isBeingEdited) {

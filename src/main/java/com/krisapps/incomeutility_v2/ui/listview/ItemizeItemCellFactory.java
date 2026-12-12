@@ -14,15 +14,24 @@ public class ItemizeItemCellFactory implements Callback<ListView<ItemizableItem>
     private final CurrencyConfig currencyConfig;
     private final BiConsumer<ItemizableItem, ItemizableItem> onItemUpdateRequest;
     private final Consumer<ItemizableItem> onItemDeleteRequest;
+    private final boolean readOnlyMode;
 
     public ItemizeItemCellFactory(CurrencyConfig currencyConfig, BiConsumer<ItemizableItem, ItemizableItem> onItemUpdateRequest, Consumer<ItemizableItem> onItemDeleteRequest) {
         this.currencyConfig = currencyConfig;
         this.onItemUpdateRequest = onItemUpdateRequest;
         this.onItemDeleteRequest = onItemDeleteRequest;
+        this.readOnlyMode = false;
+    }
+
+    public ItemizeItemCellFactory(CurrencyConfig currencyConfig, BiConsumer<ItemizableItem, ItemizableItem> onItemUpdateRequest, Consumer<ItemizableItem> onItemDeleteRequest, boolean readOnlyMode) {
+        this.currencyConfig = currencyConfig;
+        this.onItemUpdateRequest = onItemUpdateRequest;
+        this.onItemDeleteRequest = onItemDeleteRequest;
+        this.readOnlyMode = readOnlyMode;
     }
 
     @Override
     public ListCell<ItemizableItem> call(ListView<ItemizableItem> param) {
-        return new TransactionItemCell(currencyConfig, onItemUpdateRequest, onItemDeleteRequest);
+        return new TransactionItemCell(currencyConfig, onItemUpdateRequest, onItemDeleteRequest, readOnlyMode);
     }
 }

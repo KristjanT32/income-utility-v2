@@ -7,6 +7,7 @@ import com.krisapps.incomeutility_v2.types.fiscal.Transaction;
 import com.krisapps.incomeutility_v2.types.fiscal.cashew.CashewTransaction;
 import com.krisapps.incomeutility_v2.types.transaction.TransactionCategory;
 import com.krisapps.incomeutility_v2.types.transaction.TransactionType;
+import com.krisapps.incomeutility_v2.ui.listview.ItemizeItemCellFactory;
 import com.krisapps.incomeutility_v2.util.DataManager;
 import com.krisapps.incomeutility_v2.util.Formatting;
 import com.krisapps.incomeutility_v2.util.PopupManager;
@@ -96,6 +97,7 @@ public class TransactionDetailsDialog extends IncomeUtilityDialog<Void> {
             Optional<ArrayList<ItemizableItem>> response = dialog.showAndWait();
             response.ifPresent(items -> {
                 dataManager.updateTransactionItems(transaction.getDatabaseId(), items);
+                transactionItemsList.getItems().setAll(dataManager.getTransactionItems(transaction.getDatabaseId()));
             });
         });
 
@@ -131,6 +133,9 @@ public class TransactionDetailsDialog extends IncomeUtilityDialog<Void> {
         amountLabel.managedProperty().bindBidirectional(amountLabel.visibleProperty());
         pairedInfoBox.managedProperty().bind(pairedInfoBox.visibleProperty());
         itemizedBreakdownPanel.managedProperty().bindBidirectional(itemizedBreakdownPanel.visibleProperty());
+        transactionItemsList.setCellFactory(new ItemizeItemCellFactory(selectedAccount.getCurrencyConfig(), (_, _) -> {
+        }, _ -> {
+        }, true));
 
         updateUI();
     }
