@@ -10,7 +10,8 @@
 <VBox fx:id="rootPane" alignment="CENTER_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"
       styleClass="itemized-item-cell" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
     <children>
-        <HBox fx:id="itemSetupPanel" spacing="5.0" VBox.vgrow="ALWAYS">
+        <HBox fx:id="itemSetupPanel" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="5.0"
+              VBox.vgrow="ALWAYS">
             <children>
                 <TextField fx:id="nameField" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"
                            promptText="Enter item name..." HBox.hgrow="ALWAYS"/>

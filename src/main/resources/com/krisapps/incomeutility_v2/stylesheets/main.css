@@ -160,21 +160,21 @@
 /* </editor-fold> */
 
 /* <editor-fold desc="Itemized item cell"> */
-.itemized-item-list {
+.itemized-item-cell {
     -fx-border-radius: 10px;
     -fx-background-radius: 10px;
     -fx-border-color: transparent;
     -fx-padding: 0;
 }
 
-.itemize-item-list .list-cell:filled, .itemized-item-list {
+.itemize-item-list .list-cell:filled, .itemized-item-cell {
     -fx-border-radius: 10px;
     -fx-background-radius: 10px;
     -fx-border-color: transparent;
     -fx-padding: 2px;
 }
 
-.itemize-item-list .list-cell:selected, .itemized-item-list .list-cell:focused {
+.itemize-item-list .list-cell:selected, .itemize-item-list .list-cell:focused {
     -fx-border-color: black;
 }
 /* </editor-fold> */
@@ -295,9 +295,29 @@
     -fx-border-color: #79dd79;
 }
 
+.add-button:hover {
+    -fx-background-color: #5ea85e;
+    -fx-border-color: #5ea85e;
+}
+
+.add-button:pressed {
+    -fx-background-color: #4d884d;
+    -fx-border-color: #4d884d;
+}
+
 .edit-button {
     -fx-background-color: #dddb79;
     -fx-border-color: #dddb79;
+}
+
+.edit-button:hover {
+    -fx-background-color: #bab867;
+    -fx-border-color: #bab867;
+}
+
+.edit-button:pressed {
+    -fx-background-color: #919050;
+    -fx-border-color: #919050;
 }
 
 /* </editor-fold> */

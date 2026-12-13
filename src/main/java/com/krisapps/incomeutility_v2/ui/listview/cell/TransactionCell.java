@@ -1,7 +1,9 @@
 package com.krisapps.incomeutility_v2.ui.listview.cell;
 
 import com.krisapps.incomeutility_v2.IncomeUtilityApplication;
+import com.krisapps.incomeutility_v2.dialogs.IncomeUtilityDialog;
 import com.krisapps.incomeutility_v2.dialogs.TransactionDetailsDialog;
+import com.krisapps.incomeutility_v2.dialogs.TransactionExtendedDetailsDialog;
 import com.krisapps.incomeutility_v2.types.fiscal.Account;
 import com.krisapps.incomeutility_v2.types.fiscal.Transaction;
 import com.krisapps.incomeutility_v2.types.transaction.TransactionCategory;
@@ -70,8 +72,13 @@ public class TransactionCell extends ListCell<Transaction> {
         categoryLabel.setStyle("-fx-text-fill: black");
         commentLabel.setStyle("-fx-text-fill: black");
 
-        detailsButton.setOnAction((ev) -> {
-            TransactionDetailsDialog detailsDialog = new TransactionDetailsDialog(transaction, parent, isReadOnly);
+        detailsButton.setOnMouseClicked((mouseClick) -> {
+            IncomeUtilityDialog<Void> detailsDialog;
+            if (mouseClick.isShiftDown()) {
+                detailsDialog = new TransactionExtendedDetailsDialog(transaction, parent, isReadOnly);
+            } else {
+                detailsDialog = new TransactionDetailsDialog(transaction, parent, isReadOnly);
+            }
             detailsDialog.showAndWait();
             onItemDataChange.accept(transaction);
         });
@@ -88,7 +95,8 @@ public class TransactionCell extends ListCell<Transaction> {
             }
         });
 
-        detailsButton.setVisible(isSelected());
+        detailsButton.managedProperty().bind(detailsButton.visibleProperty());
+        detailsButton.visibleProperty().bind(selectedProperty().or(focusedProperty()));
         amountLabel.setText(transaction.formatAmount(DataManager.getInstance(), true));
 
         rootPane.getStyleClass().removeAll("outflow", "inflow", "transfer");

@@ -5,10 +5,10 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.*?>
-<?import java.lang.*?>
+<?import java.lang.String?>
 <?import java.net.URL?>
-<VBox maxHeight="1.7976931348623157E308" maxWidth="440.0" minHeight="460.0" minWidth="440.0" spacing="10.0"
-      xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="1.7976931348623157E308" maxWidth="440.0" minHeight="460.0" minWidth="440.0" prefHeight="509.0"
+      prefWidth="440.0" spacing="10.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
@@ -86,7 +86,7 @@
                <HBox spacing="5.0">
                    <children>
                        <Label fx:id="datetimeLabel" alignment="CENTER" maxWidth="1.7976931348623157E308"
-                              styleClass="flair-generic" text="dd/MM/yyyy, at HH:mm:ss" HBox.hgrow="ALWAYS">
+                              text="dd/MM/yyyy, at HH:mm:ss" HBox.hgrow="ALWAYS">
                            <padding>
                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
                            </padding>
@@ -94,6 +94,10 @@
                                <FontIcon iconLiteral="fltfal-clock-20" iconSize="20" tabSize="0" textAlignment="CENTER"
                                          wrappingWidth="20.0"/>
                            </graphic>
+                           <styleClass>
+                               <String fx:value="rounded-container-secondary"/>
+                               <String fx:value="large"/>
+                           </styleClass>
                        </Label>
                    </children>
                </HBox>
@@ -126,73 +130,8 @@
                    </padding>
                    <content>
                        <ListView fx:id="transactionItemsList" maxHeight="1.7976931348623157E308"
-                                 maxWidth="1.7976931348623157E308"/>
+                                 maxWidth="1.7976931348623157E308" styleClass="itemize-item-list"/>
                    </content>
-               </ScrollPane>
-           </content>
-       </TitledPane>
-       <TitledPane expanded="false" text="More info">
-           <content>
-               <ScrollPane fitToHeight="true" fitToWidth="true" maxHeight="1.7976931348623157E308"
-                           maxWidth="1.7976931348623157E308">
-                   <content>
-                       <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="5.0">
-                           <children>
-                               <Label maxWidth="1.7976931348623157E308" text="Identifiers">
-                                   <styleClass>
-                                       <String fx:value="large-label"/>
-                                       <String fx:value="bold"/>
-                                   </styleClass>
-                               </Label>
-                               <Label fx:id="idLabel" maxWidth="1.7976931348623157E308" styleClass="flair-generic"
-                                      text="Local ID: [id]">
-                                   <padding>
-                                       <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
-                                   </padding>
-                                   <graphic>
-                                       <FontIcon iconLiteral="fltral-archive-24" iconSize="20" tabSize="0"
-                                                 textAlignment="CENTER" wrappingWidth="20.0"/>
-                                   </graphic>
-                               </Label>
-                               <Label fx:id="cashewIdLabel" maxWidth="1.7976931348623157E308" styleClass="flair-generic"
-                                      text="Cashew ID: [id]">
-                                   <padding>
-                                       <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
-                                   </padding>
-                                   <graphic>
-                                       <FontIcon iconLiteral="fltfal-app-generic-24" iconSize="20" tabSize="0"
-                                                 textAlignment="CENTER" wrappingWidth="20.0"/>
-                                   </graphic>
-                               </Label>
-                               <VBox fx:id="pairedInfoBox" spacing="5.0">
-                                   <children>
-                                       <Label maxWidth="1.7976931348623157E308" text="Paired with">
-                                           <styleClass>
-                                               <String fx:value="large-label"/>
-                                               <String fx:value="bold"/>
-                                           </styleClass>
-                                       </Label>
-                                       <Label fx:id="pairedIdLabel" maxWidth="1.7976931348623157E308"
-                                              styleClass="flair-generic" text="Paired Cashew ID">
-                                           <padding>
-                                               <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
-                                           </padding>
-                                           <graphic>
-                                               <FontIcon iconLiteral="fltfal-app-generic-24" iconSize="20" tabSize="0"
-                                                         textAlignment="CENTER" wrappingWidth="20.0"/>
-                                           </graphic>
-                                       </Label>
-                                   </children>
-                                   <VBox.margin>
-                                       <Insets top="5.0"/>
-                                   </VBox.margin>
-                               </VBox>
-                           </children>
-                       </VBox>
-                   </content>
-                   <padding>
-                       <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
-                   </padding>
                </ScrollPane>
            </content>
        </TitledPane>

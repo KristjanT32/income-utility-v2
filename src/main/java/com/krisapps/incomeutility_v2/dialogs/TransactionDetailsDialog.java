@@ -4,7 +4,6 @@ import com.krisapps.incomeutility_v2.types.data.ItemizableItem;
 import com.krisapps.incomeutility_v2.types.fiscal.Account;
 import com.krisapps.incomeutility_v2.types.fiscal.CurrencyConfig;
 import com.krisapps.incomeutility_v2.types.fiscal.Transaction;
-import com.krisapps.incomeutility_v2.types.fiscal.cashew.CashewTransaction;
 import com.krisapps.incomeutility_v2.types.transaction.TransactionCategory;
 import com.krisapps.incomeutility_v2.types.transaction.TransactionType;
 import com.krisapps.incomeutility_v2.ui.listview.ItemizeItemCellFactory;
@@ -50,18 +49,6 @@ public class TransactionDetailsDialog extends IncomeUtilityDialog<Void> {
     private ScrollPane transferPanel;
     @FXML
     private FontIcon typeIcon;
-
-    @FXML
-    private Label idLabel;
-
-    @FXML
-    private Label cashewIdLabel;
-
-    @FXML
-    private VBox pairedInfoBox;
-
-    @FXML
-    private Label pairedIdLabel;
 
     @FXML
     private Button itemizeButton;
@@ -131,7 +118,6 @@ public class TransactionDetailsDialog extends IncomeUtilityDialog<Void> {
 
         transferPanel.managedProperty().bindBidirectional(transferPanel.visibleProperty());
         amountLabel.managedProperty().bindBidirectional(amountLabel.visibleProperty());
-        pairedInfoBox.managedProperty().bind(pairedInfoBox.visibleProperty());
         itemizedBreakdownPanel.managedProperty().bindBidirectional(itemizedBreakdownPanel.visibleProperty());
         transactionItemsList.setCellFactory(new ItemizeItemCellFactory(selectedAccount.getCurrencyConfig(), (_, _) -> {
         }, _ -> {
@@ -195,21 +181,9 @@ public class TransactionDetailsDialog extends IncomeUtilityDialog<Void> {
             accountLabel.setManaged(true);
         }
 
-        datetimeLabel.setText(Formatting.formatLocalDate(transaction.getTimestamp().toLocalDate()) + ", at " + Formatting.formatLocalTime(transaction.getTimestamp().toLocalTime()));
+        datetimeLabel.setText(Formatting.formatLocalDate(transaction.getTimestamp().toLocalDate()) + " • " + Formatting.formatLocalTime(transaction.getTimestamp().toLocalTime()));
         commentLabel.setText(transaction.getComment().isEmpty() ? "No comments added." : transaction.getComment());
         categoryLabel.setText(transaction.getCategory().equals(TransactionCategory.CUSTOM) ? transaction.getCustomCategory() : Formatting.humanize(transaction.getCategory().name()));
-
-        try {
-            CashewTransaction asCashew = ((CashewTransaction) transaction);
-            cashewIdLabel.setText(asCashew.getCashewTransactionId() + " (Cashew)");
-            pairedInfoBox.setVisible(asCashew.hasPairedTransaction());
-            pairedIdLabel.setText(asCashew.getCashewPairedTransactionId());
-        } catch (ClassCastException e) {
-            cashewIdLabel.setVisible(false);
-            pairedInfoBox.setVisible(false);
-        }
-
-        idLabel.setText(transaction.getId().toString() + " (Local)");
 
         if (transactions.isItemized(transaction)) {
             transactionItemsList.getItems().setAll(transactions.getTransactionItems(transaction));
