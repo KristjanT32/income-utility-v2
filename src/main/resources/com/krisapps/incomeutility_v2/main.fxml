@@ -274,7 +274,7 @@
                                            </Label>
                                        </children>
                                    </VBox>
-                                     <VBox fx:id="budgeteerCell" alignment="CENTER" maxHeight="150.0"
+                                     <VBox fx:id="budgeteerCell" alignment="CENTER" disable="true" maxHeight="150.0"
                                            maxWidth="1.7976931348623157E308" minHeight="150.0" minWidth="150.0"
                                            prefHeight="150.0" prefWidth="150.0" styleClass="utility-cell"
                                            HBox.hgrow="ALWAYS">
