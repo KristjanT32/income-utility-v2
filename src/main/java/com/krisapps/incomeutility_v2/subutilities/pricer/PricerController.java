@@ -221,10 +221,18 @@ public class PricerController extends SubUtilityController {
             refreshCartStats();
         });
 
-        Label l = new Label("No products have been added yet.");
-        l.getStyleClass().add("medium-label");
-        existingProductList.setPlaceholder(l);
-        pickableProductList.setPlaceholder(l);
+        Label pickablePlaceholder = new Label("No products have been added yet.");
+        pickablePlaceholder.getStyleClass().add("medium-label");
+
+        Label existingProductsPlaceholder = new Label("No products have been created yet.");
+        existingProductsPlaceholder.getStyleClass().add("medium-label");
+
+        Label shoppingCartPlaceholder = new Label("The shopping cart is empty.");
+        shoppingCartPlaceholder.getStyleClass().add("medium-label");
+
+        existingProductList.setPlaceholder(existingProductsPlaceholder);
+        pickableProductList.setPlaceholder(pickablePlaceholder);
+        cartList.setPlaceholder(shoppingCartPlaceholder);
 
         Label dishPlaceholder = new Label("No dishes have been created yet.");
         dishPlaceholder.getStyleClass().add("medium-label");

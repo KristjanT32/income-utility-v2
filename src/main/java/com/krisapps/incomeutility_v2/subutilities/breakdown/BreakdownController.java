@@ -570,8 +570,8 @@ public class BreakdownController extends SubUtilityController {
         if (selectedAccount == null) return;
         startingBalanceLabel.setText(Formatting.formatMoney(fiscal.getStartingBalance(selectedAccount, periodStartPicker.getValue()), selectedAccount.getCurrencyConfig()));
         currentBalanceLabel.setText(Formatting.formatMoney(fiscal.getBalance(selectedAccount, periodEndPicker.getValue()), selectedAccount.getCurrencyConfig()));
-        inflowLabel.setText(Formatting.formatMoney(fiscal.getInflow(selectedAccount, cachedTransactions)));
-        outflowLabel.setText(Formatting.formatMoney(fiscal.getOutflow(selectedAccount, cachedTransactions)));
+        inflowLabel.setText(Formatting.formatMoney(fiscal.getInflow(selectedAccount, cachedTransactions), selectedAccount.getCurrencyConfig()));
+        outflowLabel.setText(Formatting.formatMoney(fiscal.getOutflow(selectedAccount, cachedTransactions), selectedAccount.getCurrencyConfig()));
         changeLabel.setText(Formatting.formatMoney(fiscal.getChange(selectedAccount, cachedTransactions), selectedAccount.getCurrencyConfig()));
     }
 
