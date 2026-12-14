@@ -22,6 +22,7 @@ import java.util.List;
 public class IncomeUtilityApplication extends Application {
 
     static Stage window;
+    private static boolean isInDevelopmentMode;
 
     /**
      * Updates the window title.
@@ -37,11 +38,16 @@ public class IncomeUtilityApplication extends Application {
     @SuppressWarnings("ConstantConditions")
     @Override
     public void start(Stage stage) throws IOException {
+        if (IncomeUtilityApplication.isDevelopmentEnvironment() && !getParameters().getUnnamed().contains("--forceprod")) {
+            isInDevelopmentMode = true;
+            DataManager.getInstance().useDevelopmentEnvironment(isInDevelopmentMode);
+        }
+
         FXMLLoader fxmlLoader = new FXMLLoader(IncomeUtilityApplication.class.getResource("main.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 980, 730);
         stage.setMinWidth(980);
         stage.setMinHeight(680);
-        stage.setTitle("KrisApps Income Utility v2.0");
+        stage.setTitle(isRunningInDevelopmentMode() ? "KrisApps Income Utility v2.0 (development mode)" : (isDevelopmentEnvironment() ? "KrisApps Income Utility v2.0*" : "KrisApps Income Utility v2.0"));
         stage.setScene(scene);
         stage.getIcons().add(new Image(IncomeUtilityApplication.class.getResource("icons/income_utility.png").toExternalForm()));
 
@@ -102,6 +108,7 @@ public class IncomeUtilityApplication extends Application {
     public static void shutdown() {
         LoadingDialog dialog = new LoadingDialog(LoadingDialog.LoadingOperationType.INDETERMINATE_PROGRESSBAR);
         dialog.setPrimaryLabel("Cleaning up");
+        dialog.setSecondaryLabel("Creating some much needed artificial tension");
         dialog.show("Shutting down...", () -> {
             DataManager.getInstance().saveCurrentConfigurationData();
             try {
@@ -129,9 +136,20 @@ public class IncomeUtilityApplication extends Application {
         });
     }
 
-    public static boolean isDevelopmentEnvironment() {
+    public static boolean isRunningInDevelopmentMode() {
+        return isInDevelopmentMode;
+    }
+
+    public static boolean isInForcedProductionMode() {
+        return isDevelopmentEnvironment() != isInDevelopmentMode;
+    }
+
+    public static String getVersion() {
         Package pkg = IncomeUtilityApplication.class.getPackage();
-        String version = pkg.getImplementationVersion();
-        return version == null;
+        return pkg.getImplementationVersion();
+    }
+
+    private static boolean isDevelopmentEnvironment() {
+        return getVersion() == null || getVersion().contains("dev");
     }
 }

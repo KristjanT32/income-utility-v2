@@ -83,8 +83,9 @@ public class SettingsController extends SubUtilityController {
 
         self.getInstance().getScene().addEventFilter(KeyEvent.KEY_PRESSED, (event) -> {
             if (event.getCode().equals(KeyCode.ESCAPE)) {
-                categoryList.getItems().removeIf(item -> item.getKey() == -1);
-                log.info("Cleared all pending category additions", "Settings");
+                if (categoryList.getItems().removeIf(item -> item.getKey() == -1)) {
+                    log.info("Cleared all pending category additions", "Settings");
+                }
             }
         });
     }
@@ -212,8 +213,12 @@ public class SettingsController extends SubUtilityController {
         backButton.setOnAction((e) -> {
             self.stop();
         });
-
         addCategoryButton.setOnAction(this::addBlankCategory);
+
+        if (IncomeUtilityApplication.isRunningInDevelopmentMode()) {
+            dbFilePicker.setDisable(true);
+            dbFilePathField.setDisable(true);
+        }
 
         categoryList.setCellFactory(new CustomCategoryCellFactory(
                 (id, newValue) -> {

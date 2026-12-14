@@ -28,13 +28,15 @@ public class AboutDialog extends IncomeUtilityDialog<Void> {
         getDialogPane().getButtonTypes().clear();
         getDialogPane().getButtonTypes().setAll(new ButtonType("Close", ButtonBar.ButtonData.CANCEL_CLOSE));
 
-        Package pkg = IncomeUtilityApplication.class.getPackage();
-        String version = pkg.getImplementationVersion();
-
-        if (version == null) {
+        String version = "";
+        if (IncomeUtilityApplication.isRunningInDevelopmentMode()) {
             version = "(dev-mode)";
         } else {
-            version = "v" + version;
+            if (IncomeUtilityApplication.isInForcedProductionMode()) {
+                version = "(*)";
+            } else {
+                version = "v" + version;
+            }
         }
 
         versionLabel.setText("Income Utility %s • Part of KrisApps Productivity Suite.".formatted(version));

@@ -60,6 +60,7 @@ public class DataManager {
     private static final Path DATA_DIRECTORY_PATH = Path.of(System.getProperty("user.home") + File.separator + "IncomeUtility v2");
 
     private boolean isSaving = false;
+    private boolean isInDevelopmentMode = false;
     private ConfigurationData configurationData;
     private Connection currentConnection;
 
@@ -104,9 +105,26 @@ public class DataManager {
         logger.log(msg, modulePrefix, level);
     }
 
+    /**
+     * Configures DataManager to use the development database for data storage.
+     * <br>
+     * The development database is assumed to be in the data directory and called <code>dev.db</code>.
+     * <br>
+     * This method should be called before {@link DataManager#initialize()} in order for it to be applied.
+     * <br>
+     * <br>
+     * This setting is not persisted.
+     */
+    public void useDevelopmentEnvironment(boolean use) {
+        if (use) {
+            log("Now running in development mode");
+        }
+        isInDevelopmentMode = use;
+    }
+
     public void initialize() {
         loadConfigurationData();
-        databaseFilePath = configurationData.getDatabaseLocation();
+        databaseFilePath = isInDevelopmentMode ? Path.of(DATA_DIRECTORY_PATH.toString(), "dev.db") : configurationData.getDatabaseLocation();
         logger.initialize(configurationData.getLogFileLocation());
         logger.setEnableDebug(configurationData.isDebugEnabled());
 
@@ -344,11 +362,12 @@ public class DataManager {
 
     private Connection getDatabaseConnection() {
         try {
-            logger.debug("Database connection ready!");
+            logger.debug("Connected to the database successfully.");
             return DriverManager.getConnection("jdbc:sqlite:" + databaseFilePath);
         } catch (SQLException e) {
             Platform.runLater(() -> PopupManager.showPopup("Database initialization error!", "The following error was encountered when initializing the database:\n" + e.getMessage(), Alert.AlertType.ERROR));
-            log("");
+            logger.error("The database could not be initialized!");
+            logger.logStackTrace(e);
         }
         return null;
     }
@@ -416,7 +435,6 @@ public class DataManager {
     }
 
     //</editor-fold>
-
 
     //<editor-fold desc="Data access">
     public static Transaction mapResultSetToTransaction(ResultSet row) throws SQLException {
@@ -1372,6 +1390,10 @@ public class DataManager {
             PopupManager.showPopup("Failed to query data!", "An SQL error was encountered while checking dish data. Error details:\n" + e.getMessage(), Alert.AlertType.ERROR);
         }
         return false;
+    }
+
+    public boolean isInDevelopmentMode() {
+        return isInDevelopmentMode;
     }
 
     public Optional<UUID> getLastActiveAccount() {

@@ -67,7 +67,11 @@ public class AddSingleTransactionDialog extends IncomeUtilityDialog<Transaction>
     private TextField customCategoryField;
     @FXML
     private Label singleTargetLabel;
+
     private final Account selectedAccount;
+
+    private boolean waitForCategoryChange = false;
+    private boolean categoryChanged = false;
 
     public AddSingleTransactionDialog(Account selectedAccount, LocalDate selectedDate) {
         super("add-transaction.fxml", "Register transaction");
@@ -240,6 +244,20 @@ public class AddSingleTransactionDialog extends IncomeUtilityDialog<Transaction>
                 dualTargetTransactionPanel.setVisible(false);
                 dualTargetTransactionPanel.setManaged(false);
             }
+
+            if (!categoryChanged) {
+                switch (newVal) {
+                    case DEPOSIT -> {
+                        categorySelector.getSelectionModel().select(TransactionCategory.DEPOSIT.name());
+                    }
+                    case WITHDRAWAL -> {
+                        categorySelector.getSelectionModel().select(TransactionCategory.WITHDRAWAL.name());
+                    }
+                    case TRANSFER -> {
+                        categorySelector.getSelectionModel().select(TransactionCategory.TRANSFER.name());
+                    }
+                }
+            }
         });
 
         categorySelector.valueProperty().addListener((o, oldVal, newVal) -> {
@@ -288,6 +306,18 @@ public class AddSingleTransactionDialog extends IncomeUtilityDialog<Transaction>
                 outputTransaction.setCustomCategory("");
             } else {
                 outputTransaction.setCustomCategory(newValue);
+            }
+        });
+
+        categorySelector.setOnMouseClicked(e -> {
+            waitForCategoryChange = true;
+        });
+
+        categorySelector.getSelectionModel().selectedItemProperty().addListener((old, newItem, obs) -> {
+            if (old != null && waitForCategoryChange) {
+                /* Disabled auto-matching of the transaction category with the transaction type, when the category has been set manually. */
+                waitForCategoryChange = false;
+                categoryChanged = true;
             }
         });
     }
