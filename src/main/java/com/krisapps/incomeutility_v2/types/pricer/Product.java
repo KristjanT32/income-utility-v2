@@ -1,10 +1,10 @@
 package com.krisapps.incomeutility_v2.types.pricer;
 
-public record Product(int id, String name, Double price, Double durationOfUse, Double unitsPerProduct,
+public record Product(int id, String name, Double price, Double durationOfUse, Double quantity,
                       Double smallestUnit, String unitSingular, String unitPlural) {
 
     public String quantityString() {
-        return String.format("%s %s", unitsPerProduct, unitsPerProduct == 1 ? unitSingular : unitPlural);
+        return String.format("%s %s", quantity, quantity == 1 ? unitSingular : unitPlural);
     }
 
     public String quantityString(int quantity) {
@@ -16,7 +16,7 @@ public record Product(int id, String name, Double price, Double durationOfUse, D
     }
 
     public double pricePerUnit() {
-        return price / unitsPerProduct;
+        return price / quantity;
     }
 
     public double pricePerDay() {
@@ -33,7 +33,7 @@ public record Product(int id, String name, Double price, Double durationOfUse, D
             return false;
         }
 
-        return id == other.id && name.equals(other.name) && price.equals(other.price) && durationOfUse.equals(other.durationOfUse) && unitsPerProduct.equals(other.unitsPerProduct)
+        return id == other.id && name.equals(other.name) && price.equals(other.price) && durationOfUse.equals(other.durationOfUse) && quantity.equals(other.quantity)
                 && smallestUnit.equals(other.smallestUnit) && unitSingular.equals(other.unitSingular) && unitPlural.equals(other.unitPlural);
     }
 }

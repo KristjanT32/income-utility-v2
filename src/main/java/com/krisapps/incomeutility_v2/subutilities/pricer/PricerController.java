@@ -1,11 +1,9 @@
 package com.krisapps.incomeutility_v2.subutilities.pricer;
 
-import com.krisapps.incomeutility_v2.dialogs.AddProductDialog;
-import com.krisapps.incomeutility_v2.dialogs.DishDetailsDialog;
-import com.krisapps.incomeutility_v2.dialogs.IngredientPickerDialog;
-import com.krisapps.incomeutility_v2.dialogs.ShoppingListGeneratorDialog;
+import com.krisapps.incomeutility_v2.dialogs.*;
 import com.krisapps.incomeutility_v2.dialogs.generic.CopyTextDialog;
 import com.krisapps.incomeutility_v2.dialogs.generic.InputDialog;
+import com.krisapps.incomeutility_v2.dialogs.generic.LoadingDialog;
 import com.krisapps.incomeutility_v2.subutilities.SubUtility;
 import com.krisapps.incomeutility_v2.subutilities.SubUtilityController;
 import com.krisapps.incomeutility_v2.types.fiscal.CurrencyConfig;
@@ -20,6 +18,7 @@ import com.krisapps.incomeutility_v2.util.DataManager;
 import com.krisapps.incomeutility_v2.util.Formatting;
 import com.krisapps.incomeutility_v2.util.Logging;
 import com.krisapps.incomeutility_v2.util.PopupManager;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
@@ -28,6 +27,7 @@ import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
 
 public class PricerController extends SubUtilityController {
@@ -133,6 +133,12 @@ public class PricerController extends SubUtilityController {
 
     @FXML
     private VBox dishSelection;
+
+    @FXML
+    private MenuItem importFromItemizedTransactionsButton;
+
+    @FXML
+    private MenuItem importFromPantryButton;
 
     private SubUtility utility;
     private CurrencyConfig currencyConfig;
@@ -299,6 +305,53 @@ public class PricerController extends SubUtilityController {
                 currentEditorDish.ingredients().add(ingredient.get());
                 editorHasChanges = true;
                 refreshDishEditor();
+            }
+        });
+
+        importFromPantryButton.setOnAction(_ -> {
+            PopupManager.showPredefinedPopup(PopupManager.PopupType.NOT_IMPLEMENTED);
+        });
+
+        importFromItemizedTransactionsButton.setOnAction(_ -> {
+            if (!dataman.getTransactionItems().isEmpty()) {
+
+                LoadingDialog processingProgressDialog = new LoadingDialog(LoadingDialog.LoadingOperationType.INDETERMINATE_PROGRESSBAR);
+                processingProgressDialog.setPrimaryLabel("Just a sec");
+                processingProgressDialog.setSecondaryLabel("Loading itemized transactions...");
+                processingProgressDialog.show("Please wait", () -> {
+                    List<Product> items = dataman.getTransactionItems().stream().map(item -> {
+                        Product stub = new Product(-1, item.name(), item.price(), 1d, 0d, 0.5d, "gram", "grams");
+                        if (item.isPricerProduct()) {
+                            return dataman.getProduct(item.productId()).orElse(stub);
+                        } else {
+                            return stub;
+                        }
+                    }).toList();
+
+                    Platform.runLater(() -> {
+                        ImportProductsFromTransactionsDialog importDialog = new ImportProductsFromTransactionsDialog(items);
+                        Optional<ArrayList<Product>> importedProducts = importDialog.showAndWait();
+                        if (importedProducts.isEmpty()) {
+                            PopupManager.showPopup("Import cancelled", "The import operation was cancelled.", Alert.AlertType.WARNING);
+                            return;
+                        }
+                        if (importedProducts.get().isEmpty()) {
+                            PopupManager.showPopup("Nothing to import", "No products were selected for importing.", Alert.AlertType.INFORMATION);
+                        } else {
+                            LoadingDialog dbInsertDialog = new LoadingDialog(LoadingDialog.LoadingOperationType.INDETERMINATE_PROGRESSBAR);
+                            dbInsertDialog.setPrimaryLabel("Please wait");
+                            dbInsertDialog.setSecondaryLabel("Starting import...");
+                            dbInsertDialog.show("Importing...", () -> {
+                                for (Product candidate : importedProducts.get()) {
+                                    Platform.runLater(() -> dbInsertDialog.setSecondaryLabel("Importing: " + candidate.name()));
+                                    dataman.addProduct(candidate);
+                                }
+                            });
+                        }
+                    });
+                });
+            } else {
+                PopupManager.showPopup("No itemized transactions", "It looks like there's no transactions that have been itemized yet. To import products from the transactions, the transactions need to be at least partially itemized.", Alert.AlertType.WARNING);
             }
         });
 

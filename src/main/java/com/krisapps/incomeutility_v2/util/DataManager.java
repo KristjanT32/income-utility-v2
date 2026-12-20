@@ -494,6 +494,7 @@ public class DataManager {
             );
         } catch (SQLException e) {
             log("Failed to map the supplied ResultSet to a Product record!");
+            logger.logStackTrace(e);
             return null;
         }
     }
@@ -508,6 +509,7 @@ public class DataManager {
             );
         } catch (SQLException e) {
             log("Failed to map the supplied ResultSet to a Dish record!");
+            logger.logStackTrace(e);
             return null;
         }
     }
@@ -523,6 +525,7 @@ public class DataManager {
             );
         } catch (SQLException e) {
             log("Failed to map the supplied ResultSet to a ItemizableItem record!");
+            logger.logStackTrace(e);
             return null;
         }
     }
@@ -1705,7 +1708,7 @@ public class DataManager {
             statement.setString(1, product.name());
             statement.setDouble(2, product.price());
             statement.setDouble(3, product.durationOfUse());
-            statement.setDouble(4, product.unitsPerProduct());
+            statement.setDouble(4, product.quantity());
             statement.setDouble(5, product.smallestUnit());
             statement.setString(6, product.unitSingular());
             statement.setString(7, product.unitPlural());
@@ -1736,7 +1739,7 @@ public class DataManager {
             statement.setString(1, data.name());
             statement.setDouble(2, data.price());
             statement.setDouble(3, data.durationOfUse());
-            statement.setDouble(4, data.unitsPerProduct());
+            statement.setDouble(4, data.quantity());
             statement.setDouble(5, data.smallestUnit());
             statement.setString(6, data.unitSingular());
             statement.setString(7, data.unitPlural());

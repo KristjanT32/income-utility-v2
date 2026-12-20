@@ -13,7 +13,7 @@ public record Dish(int id, String name, double servings, List<DishIngredient> in
     }
 
     public Double purchasePrice() {
-        return ingredients.stream().mapToDouble(ingredient -> Math.ceil(ingredient.quantity() / ingredient.product().unitsPerProduct()) * ingredient.product().price()).sum();
+        return ingredients.stream().mapToDouble(ingredient -> Math.ceil(ingredient.quantity() / ingredient.product().quantity()) * ingredient.product().price()).sum();
     }
 
     public Double servingPrice() {

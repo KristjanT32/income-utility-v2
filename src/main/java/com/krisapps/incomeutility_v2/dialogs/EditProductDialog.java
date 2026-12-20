@@ -52,7 +52,7 @@ public class EditProductDialog extends IncomeUtilityDialog<Product> {
         useDurationSpinner.setValueFactory(new SpinnerValueFactory.DoubleSpinnerValueFactory(original.smallestUnit(), Double.MAX_VALUE, original.durationOfUse(), original.smallestUnit()));
         nameField.setText(original.name());
         priceField.setText(String.valueOf(original.price()));
-        quantityField.setText(String.valueOf(original.unitsPerProduct()));
+        quantityField.setText(String.valueOf(original.quantity()));
         singularUnitField.setText(original.unitSingular());
         pluralUnitField.setText(original.unitPlural());
         smallestUnitField.setText(String.valueOf(original.smallestUnit()));

@@ -10,6 +10,6 @@ public record DishIngredient(int relationId, int dishId, Product product, Double
      * The quantity is always rounded up.
      */
     public int unitsOfProduct() {
-        return (int) Math.ceil(quantity / product.unitsPerProduct());
+        return (int) Math.ceil(quantity / product.quantity());
     }
 }

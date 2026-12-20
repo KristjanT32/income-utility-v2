@@ -222,6 +222,27 @@
 
 /* </editor-fold> */
 
+/* <editor-fold desc="Editable product cell"> */
+.editable-product-cell {
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-padding: 5px;
+}
+
+.editable-product-list .list-cell:filled {
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.editable-product-list .list-cell:selected {
+    -fx-border-color: black;
+}
+
+/* </editor-fold> */
+
 .leftmost-container {
     -fx-background-color: #cacaca;
     -fx-background-radius: 10px 0 0 10px;

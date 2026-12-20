@@ -52,7 +52,7 @@ public class IngredientPickerDialog extends IncomeUtilityDialog<DishIngredient> 
                         -1,
                         targetDishId,
                         ingredientList.getSelectionModel().getSelectedItem(),
-                        ingredientList.getSelectionModel().getSelectedItem().unitsPerProduct()
+                        ingredientList.getSelectionModel().getSelectedItem().quantity()
                 );
             } else {
                 return null;

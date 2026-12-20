@@ -104,16 +104,42 @@
                                                                    <String fx:value="bold"/>
                                                                </styleClass>
                                                            </Label>
-                                                           <Button fx:id="createButton"
-                                                                   maxHeight="1.7976931348623157E308"
-                                                                   maxWidth="1.7976931348623157E308"
-                                                                   mnemonicParsing="false" styleClass="large-label"
-                                                                   text="New product" HBox.hgrow="SOMETIMES">
-                                                               <graphic>
-                                                                   <FontIcon iconLiteral="fltfal-add-circle-24"
-                                                                             iconSize="16"/>
-                                                               </graphic>
-                                                           </Button>
+                                                           <HBox maxHeight="1.7976931348623157E308"
+                                                                 maxWidth="1.7976931348623157E308" spacing="10.0"
+                                                                 HBox.hgrow="SOMETIMES">
+                                                               <children>
+                                                                   <Button fx:id="createButton"
+                                                                           maxHeight="1.7976931348623157E308"
+                                                                           maxWidth="1.7976931348623157E308"
+                                                                           mnemonicParsing="false"
+                                                                           styleClass="large-label" text="New product">
+                                                                       <graphic>
+                                                                           <FontIcon iconLiteral="fltfal-add-circle-24"
+                                                                                     iconSize="16"/>
+                                                                       </graphic>
+                                                                   </Button>
+                                                                   <MenuButton fx:id="importProductsButton"
+                                                                               maxHeight="1.7976931348623157E308"
+                                                                               maxWidth="1.7976931348623157E308"
+                                                                               mnemonicParsing="false"
+                                                                               text="Import products">
+                                                                       <items>
+                                                                           <MenuItem
+                                                                                   fx:id="importFromItemizedTransactionsButton"
+                                                                                   mnemonicParsing="false"
+                                                                                   text="Import from itemized transactions..."/>
+                                                                           <MenuItem fx:id="importFromPantryButton"
+                                                                                     mnemonicParsing="false"
+                                                                                     text="Import from Pantry..."/>
+                                                                       </items>
+                                                                       <graphic>
+                                                                           <FontIcon
+                                                                                   iconLiteral="fltfal-arrow-upload-24"
+                                                                                   iconSize="16"/>
+                                                                       </graphic>
+                                                                   </MenuButton>
+                                                               </children>
+                                                           </HBox>
                                                        </children>
                                                    </HBox>
                                                    <ListView fx:id="existingProductList"

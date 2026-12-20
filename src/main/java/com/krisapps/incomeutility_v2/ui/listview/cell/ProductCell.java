@@ -119,7 +119,10 @@ public class ProductCell extends ListCell<Product> {
     protected void updateItem(Product item, boolean empty) {
         super.updateItem(item, empty);
 
-        if (!empty) {
+        if (empty || item == null) {
+            setText(null);
+            setGraphic(null);
+        } else {
             productNameLabel.setText(item.name());
             productNameLabel.setStyle("-fx-text-fill: black");
 
@@ -134,9 +137,6 @@ public class ProductCell extends ListCell<Product> {
 
             setGraphic(rootPane);
             rootPane.prefWidthProperty().bind(getListView().widthProperty().subtract(20));
-        } else {
-            setText(null);
-            setGraphic(null);
         }
     }
 }

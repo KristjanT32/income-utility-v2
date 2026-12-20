@@ -68,7 +68,7 @@ public class IngredientCell extends ListCell<DishIngredient> {
                 if (event.isShiftDown()) {
                     onQuantityChangeRequest.accept(getItem().product(), getQuantity() + getItem().product().smallestUnit() * 10);
                 } else if (event.isControlDown()) {
-                    onQuantityChangeRequest.accept(getItem().product(), getQuantity() + getItem().product().unitsPerProduct());
+                    onQuantityChangeRequest.accept(getItem().product(), getQuantity() + getItem().product().quantity());
                 } else {
                     onQuantityChangeRequest.accept(getItem().product(), getQuantity() + getItem().product().smallestUnit());
                 }
@@ -93,8 +93,8 @@ public class IngredientCell extends ListCell<DishIngredient> {
                     if (getQuantity() - getItem().product().smallestUnit() * 10 < 0) return;
                     onQuantityChangeRequest.accept(getItem().product(), getQuantity() - getItem().product().smallestUnit() * 10);
                 } else if (event.isControlDown()) {
-                    if (getQuantity() - getItem().product().unitsPerProduct() < 0) return;
-                    onQuantityChangeRequest.accept(getItem().product(), getQuantity() - getItem().product().unitsPerProduct());
+                    if (getQuantity() - getItem().product().quantity() < 0) return;
+                    onQuantityChangeRequest.accept(getItem().product(), getQuantity() - getItem().product().quantity());
                 } else {
                     if (getQuantity() - getItem().product().smallestUnit() < 0) return;
                     onQuantityChangeRequest.accept(getItem().product(), getQuantity() - getItem().product().smallestUnit());
@@ -154,7 +154,7 @@ public class IngredientCell extends ListCell<DishIngredient> {
         super.updateItem(item, empty);
 
         if (!empty) {
-            double productCount = Math.ceil(item.quantity() / item.product().unitsPerProduct());
+            double productCount = Math.ceil(item.quantity() / item.product().quantity());
             productNameLabel.setText(String.format("%s %s", item.product().name(), (productCount == 1 ? "" : String.format("(%s)", (int) productCount + " packs"))));
             productNameLabel.setStyle("-fx-text-fill: black");
             quantityBox.setText(item.quantity().toString());
